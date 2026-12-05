@@ -1,6 +1,6 @@
 """Present optimizer settings, progress, controls and results.
 
-``OptimizeWidget`` selects among the four engines, builds shared settings,
+``OptimizeWidget`` selects the S2OGA engine, builds settings,
 enables applicable controls, emits run/pause/stop/export signals and displays
 generation progress and cost information. ``format_ga_result`` clearly
 distinguishes feasible designs from infeasible or failed searches.
@@ -103,8 +103,6 @@ def format_ga_result(result: GaResult, space: DesignSpace, units: UnitLabels, cu
                 f"elites {s.elite_count}",
             )
         )
-    elif s.algorithm == "S2ODE":
-        settings.append(f"crossover {s.crossover_probability:g}")
     lines.append(f"Settings ({s.algorithm}): " + ", ".join(settings))
     return "\n".join(lines)
 
@@ -120,13 +118,7 @@ class OptimizeWidget(QWidget):
         super().__init__()
         defaults = GaSettings()
         self._engine = QComboBox()
-        for label, key in (
-            ("S2OGA (Genetic Algorithm)", "S2OGA"),
-            ("S2ODE (Differential Evolution)", "S2ODE"),
-            ("S2OPS (Particle Swarm)", "S2OPS"),
-            ("S2OML (ML Surrogate-Assisted)", "S2OML"),
-        ):
-            self._engine.addItem(label, key)
+        self._engine.addItem("S2OGA (Genetic Algorithm)", "S2OGA")
         self._engine.currentIndexChanged.connect(
             lambda index: self._on_algorithm_changed(self._engine.itemData(index))
         )
@@ -267,16 +259,10 @@ class OptimizeWidget(QWidget):
         self._seed.setValue(secrets.randbelow(_MAX_SEED))
 
     def _on_algorithm_changed(self, algo_key: str) -> None:
-        defaults = {
-            "S2OGA": (100, 500, 0.85, 80),
-            "S2ODE": (50, 300, 0.65, 80),
-            "S2OPS": (60, 400, 0.65, 100),
-            "S2OML": (40, 150, 0.65, 40),
-        }
-        if algo_key not in defaults:
+        if algo_key != "S2OGA":
             raise ValueError(f"Unsupported optimization technique: {algo_key}")
 
-        population, generations, crossover, stall = defaults[algo_key]
+        population, generations, crossover, stall = (100, 500, 0.85, 80)
         self._population.setValue(population)
         self._generations.setValue(generations)
         self._tournament.setValue(2)
@@ -289,7 +275,7 @@ class OptimizeWidget(QWidget):
         # Disable controls that the selected engine does not use.
         ga_enabled = algo_key == "S2OGA"
         self._tournament.setEnabled(ga_enabled)
-        self._crossover.setEnabled(algo_key in {"S2OGA", "S2ODE"})
+        self._crossover.setEnabled(ga_enabled)
         self._mutation.setEnabled(ga_enabled)
         self._gene.setEnabled(ga_enabled)
         self._elite.setEnabled(ga_enabled)

@@ -5,9 +5,27 @@ malformed rows. Dependencies: pytest and the core CSV parser; no GUI or DLL.
 Run with ``python -m pytest tests/test_catalog_csv.py``.
 """
 
+from pathlib import Path
+
 import pytest
 
+from epanet_opl.core.catalog import load_catalog
 from epanet_opl.core.catalog_csv import catalog_header_metadata, parse_catalog_csv
+
+SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+
+
+def test_distribution_templates_are_importable() -> None:
+    catalog = load_catalog(SAMPLES / "pipe_catalog_template.json")
+    csv_path = SAMPLES / "pipe_catalog_template.csv"
+    rows = parse_catalog_csv(csv_path.read_text(encoding="utf-8-sig"))
+
+    assert catalog.currency == "INR"
+    assert len(catalog.entries) == 3
+    assert len(rows) == 3
+    assert catalog_header_metadata(
+        ["Material", "Diameter (mm)", "Roughness (H-W)", "Cost per metre"]
+    ) == ("mm", "H-W", "m")
 
 
 def test_parses_header_in_any_order_with_units() -> None:

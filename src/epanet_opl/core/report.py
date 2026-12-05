@@ -93,8 +93,6 @@ def build_run_report(
                 f"elites {s.elite_count}",
             )
         )
-    elif s.algorithm == "S2ODE":
-        optimizer_settings.append(f"crossover {s.crossover_probability:g}")
     out.append(
         f"Optimization ({context.ga_engine}, single objective: minimum cost): "
         + ", ".join(optimizer_settings)

@@ -257,41 +257,30 @@ def test_project_with_changed_diameter_does_not_replace_selection(
 
 def test_optimization_technique_defaults_and_control_states(window: MainWindow) -> None:
     tab = window._optimize_tab
-    expected = {
-        "S2OGA": (100, 500, 0.85, 80, True, True),
-        "S2ODE": (50, 300, 0.65, 80, False, True),
-        "S2OPS": (60, 400, 0.65, 100, False, False),
-        "S2OML": (40, 150, 0.65, 40, False, False),
-    }
+    expected = (100, 500, 0.85, 80)
 
-    assert tab._engine.count() == 4
-    assert [tab._engine.itemData(index) for index in range(tab._engine.count())] == list(expected)
+    assert tab._engine.count() == 1
+    assert tab._engine.itemData(0) == "S2OGA"
     assert tab._engine.itemText(0) == "S2OGA (Genetic Algorithm)"
-    for algorithm, values in expected.items():
-        tab._engine.setCurrentIndex(tab._engine.findData(algorithm))
-        population, generations, crossover, stall, ga_enabled, crossover_enabled = values
-        assert tab._population.value() == population
-        assert tab._generations.value() == generations
-        assert tab._crossover.value() == crossover
-        assert tab._stall.value() == stall
-        assert tab._tournament.value() == 2
-        assert tab._mutation.value() == 0.50
-        assert tab._gene.value() == 0.0
-        assert tab._elite.value() == (2 if algorithm == "S2OGA" else 0)
-        assert tab._tournament.isEnabled() is ga_enabled
-        assert tab._mutation.isEnabled() is ga_enabled
-        assert tab._gene.isEnabled() is ga_enabled
-        assert tab._elite.isEnabled() is ga_enabled
-        assert tab._crossover.isEnabled() is crossover_enabled
-        assert tab._population.isEnabled()
-        assert tab._generations.isEnabled()
-        assert tab._stall.isEnabled()
-        assert tab._seed.isEnabled()
-        assert tab._seed_largest.isEnabled()
-        assert tab._seed_largest.isChecked()
-        assert tab._implement_telescoping.isChecked()
-        assert tab.settings().algorithm == algorithm
-        assert tab.settings().implement_telescoping
+    assert (tab._population.value(), tab._generations.value(), tab._crossover.value(), tab._stall.value()) == expected
+    assert tab._tournament.value() == 2
+    assert tab._mutation.value() == 0.50
+    assert tab._gene.value() == 0.0
+    assert tab._elite.value() == 2
+    assert tab._tournament.isEnabled()
+    assert tab._mutation.isEnabled()
+    assert tab._gene.isEnabled()
+    assert tab._elite.isEnabled()
+    assert tab._crossover.isEnabled()
+    assert tab._population.isEnabled()
+    assert tab._generations.isEnabled()
+    assert tab._stall.isEnabled()
+    assert tab._seed.isEnabled()
+    assert tab._seed_largest.isEnabled()
+    assert tab._seed_largest.isChecked()
+    assert tab._implement_telescoping.isChecked()
+    assert tab.settings().algorithm == "S2OGA"
+    assert tab.settings().implement_telescoping
 
     tab._implement_telescoping.setChecked(False)
     assert not tab.settings().implement_telescoping
@@ -1821,7 +1810,7 @@ def test_optimization_history_compares_compatible_runs_across_sessions(
     window._dll.setText(str(DEV_DLL))
     window._design_tab._min_pressure.setText("0")
     tab = window._optimize_tab
-    assert tab._engine.count() == 4
+    assert tab._engine.count() == 1
     assert tab._engine.currentData() == "S2OGA"
     tab._population.setValue(8)
     tab._generations.setValue(1)
@@ -2064,16 +2053,6 @@ def test_s2oga_selected_engine_runs_and_exports_report(
     window._save_results()
     assert inp_path.is_file()
     assert "Optimization (S2OGA, single objective" in report_path.read_text(encoding="utf-8")
-
-    tab._engine.setCurrentIndex(tab._engine.findData("S2ODE"))
-    tab._population.setValue(8)
-    tab._generations.setValue(1)
-    tab._stall.setValue(0)
-    window._optimize()
-    wait_for_worker(window, app)
-    assert tab._previous_cost.text() != "None"
-    assert "Optimization technique: S2ODE" in tab._result.toPlainText()
-
 
 @pytest.mark.skipif(not DEV_DLL.is_file(), reason="EPANET 2.2 64-bit DLL not available")
 def test_optimization_history_write_failure_is_reported(

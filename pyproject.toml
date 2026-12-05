@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epanet-opl"
-version = "0.1.0"
-description = "Lightweight multi-method pipe sizing optimizer for EPANET water networks"
+version = "0.1.1"
+description = "Lightweight S2OGA pipe sizing optimizer for EPANET water networks"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

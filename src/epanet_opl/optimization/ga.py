@@ -5,8 +5,8 @@ Constraint handling is feasibility-first: fitness is the lexicographic pair
 infeasible one; infeasible designs rank by violation; failed hydraulic solves (violation =
 infinity) rank last. Cost remains the only objective; violation is a constraint measure.
 
-``GaSettings``, ``GenerationStats`` and ``GaResult`` are shared by all four
-engines. ``_OptimizerBase`` evaluates and caches choices, tracks best results,
+``GaSettings``, ``GenerationStats`` and ``GaResult`` support the S2OGA engine.
+``_OptimizerBase`` evaluates and caches choices, tracks best results,
 manages reusable solver sessions and offers cost-reduction helpers.
 Dependencies: standard-library math, dataclasses and callbacks plus core
 candidate evaluation. Individual search algorithms live in the ``s2o`` modules.
@@ -38,8 +38,8 @@ class GaSettings:
 
     def __post_init__(self) -> None:
         problems: list[str] = []
-        if self.algorithm not in {"S2OGA", "S2ODE", "S2OPS", "S2OML"}:
-            problems.append("algorithm must be one of S2OGA, S2ODE, S2OPS, or S2OML")
+        if self.algorithm != "S2OGA":
+            problems.append("algorithm must be S2OGA")
         if self.population_size < 2:
             problems.append("population size must be at least 2")
         if self.max_generations < 1:

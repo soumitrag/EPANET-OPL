@@ -1,6 +1,6 @@
 # EPANET-OPL
 
-**Version: v0.1.0**
+**Version: v0.1.1**
 
 **EPANET-OPL** (EPANET Optimizer - Light) is a Windows application for selecting discrete pipe diameters for a supported EPANET 2.2 model. It evaluates candidate designs with the EPANET hydraulic toolkit and uses single-objective optimization to search for a low-cost design that meets the entered hydraulic limits. The EPANET 2.2 hydraulic engine checks candidate designs against a minimum junction pressure and, optionally, a maximum pipe velocity.
 
@@ -8,8 +8,6 @@ The application supports multiple named pipe sets, fixed Existing pipes, forced 
 The application can use multiple pipe sets, including sets for **existing pipes**.
 The application result is the lowest-cost feasible design **found among those evaluated**, not a proof of global optimality. 
 The optional **telescoping** setting attempts to keep upstream pipes at least as large as downstream pipes. This is not guaranteed for every flow path, especially in loops.
-
-The current source also exposes S2ODE (differential evolution), S2OPS (particle swarm), and S2OML (surrogate-assisted search) in the method selector. These methods are outside the supported workflow described in this guide; use **S2OGA** for the deployment covered here.
 
 ## Documentation and sample
 
@@ -23,7 +21,7 @@ The guide describes the installation, how to use with a worked example, limitati
 
 The Windows distribution is a standalone executable that does not require a separate Python installation or development tools. The ZIP contains the executable, PDF manual, sample network, one pipe-set catalog and the GPL license. This README and the Markdown guide remain outside the ZIP.
 
-1. Obtain the EPANET-OPL distribution ZIP (**epanet_opl.zip**) (Windows 64-bit ZIP distribution).
+1. Download the Windows 64-bit distribution ZIP, **epanet_opl.zip**, from the [latest GitHub release](https://github.com/soumitrag/EPANET-OPL/releases/latest).
 2. Extract the ZIP to a folder on your computer.
 3. The package contains **epanet_opl.exe**, **epanet_opl_help.pdf**, **GASample1.inp**, **HDPE-PE100.json**, and **LICENSE**.
 4. Run `epanet_opl.exe`.

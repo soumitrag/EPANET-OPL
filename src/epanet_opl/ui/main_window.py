@@ -43,10 +43,7 @@ from epanet_opl.epanet.dll_solver import Epanet22Solver, SolverConfigurationErro
 from epanet_opl.epanet.inp_reader import read_inp_file
 from epanet_opl.epanet.inp_writer import write_candidate_inp
 from epanet_opl.optimization.ga import GaResult, GaSettings, GenerationStats
-from epanet_opl.optimization.s2ode import S2DEOptimizer
 from epanet_opl.optimization.s2oga import S2GAOptimizer
-from epanet_opl.optimization.s2oml import S2MLOptimizer
-from epanet_opl.optimization.s2ops import S2PSOptimizer
 from epanet_opl.ui.catalog_widget import CatalogWidget
 from epanet_opl.ui.design_widget import DesignWidget
 from epanet_opl.ui.help_dialog import HelpDialog
@@ -57,9 +54,6 @@ from epanet_opl.ui.workers import EvaluationWorker, OptimizationWorker
 _DESIGN_TABS = (2, 3, 4)
 _OPTIMIZERS = {
     "S2OGA": S2GAOptimizer,
-    "S2ODE": S2DEOptimizer,
-    "S2OPS": S2PSOptimizer,
-    "S2OML": S2MLOptimizer,
 }
 
 

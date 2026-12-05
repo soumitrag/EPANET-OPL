@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "currency": "INR",
+  "diameter_unit": "mm",
+  "roughness_formula": "H-W",
+  "cost_unit": "m",
+  "entries": [
+    {
+      "material": "HDPE",
+      "diameter": 100.0,
+      "roughness": 140.0,
+      "cost_per_metre": 200.0
+    },
+    {
+      "material": "HDPE",
+      "diameter": 125.0,
+      "roughness": 140.0,
+      "cost_per_metre": 250.0
+    },
+    {
+      "material": "HDPE",
+      "diameter": 150.0,
+      "roughness": 140.0,
+      "cost_per_metre": 300.0
+    }
+  ]
+}

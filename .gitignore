@@ -16,3 +16,6 @@ build/
 !samples/GAsample1.inp
 *.out
 *.bin
+/src/epanet_opl/optimization/s2ode.py
+/src/epanet_opl/optimization/s2ops.py
+/src/epanet_opl/optimization/s2oml.py
