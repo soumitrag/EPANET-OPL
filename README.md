@@ -2,7 +2,7 @@
 
 **Version: v0.1.1**
 
-**EPANET-OPL** (EPANET Optimizer - Light) is a Windows application for selecting discrete pipe diameters for a supported EPANET 2.2 model. It evaluates candidate designs with the EPANET hydraulic toolkit and uses single-objective optimization to search for a low-cost design that meets the entered hydraulic limits. The EPANET 2.2 hydraulic engine checks candidate designs against a minimum junction pressure and, optionally, a maximum pipe velocity.
+**EPANET-OPL** (EPANET Optimizer - Light) is a Windows-based, single-objective, least-cost optimization application that selects discrete pipe diameters for supported EPANET 2.2 models. It evaluates candidate designs with the EPANET hydraulic toolkit and uses single-objective optimization to search for a low-cost design that meets the entered hydraulic limits. The EPANET 2.2 hydraulic engine checks candidate designs against a minimum junction pressure and, optionally, a maximum pipe velocity.
 
 The application supports multiple named pipe sets, fixed Existing pipes, forced New-pipe diameters, a compatibility check, and export of a separate optimized INP and run report. It does not overwrite the original input model.
 The application can use multiple pipe sets, including sets for **existing pipes**.
